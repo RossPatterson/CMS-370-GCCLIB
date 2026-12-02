@@ -373,18 +373,25 @@ static int postread(FILE *file) {
 /* returns position on success, -1 on error                                                       */
 /**************************************************************************************************/
 static int getpos(FILE *file) {
+    int lrecl;
     int pos;
+
     if (file->fscb.format[0] == 'V') { /* Only valid for fixed format files */
         errno = EBADF;
         return -1;
     }
 
+    pos = file->recnum;
+    if (pos == 0) {
+        /* recnum=0 really means recnum=1, and messes up the calculation if not normalized */
+        pos = 1;
+    }
+    lrecl = file->filemaxreclen;
     if (file->access & ACCESS_TEXT) {
         /* We count the virtual \n character for each record */
-        pos = (file->recnum - 1) * (file->filemaxreclen + 1);
-    } else {
-        pos = (file->recnum - 1) * file->filemaxreclen;
+        lrecl += 1;
     }
+    pos = (pos - 1) * lrecl;
     pos += file->recpos;
 
     return pos;
