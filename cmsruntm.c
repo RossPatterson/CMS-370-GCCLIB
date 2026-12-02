@@ -45,7 +45,18 @@ int __cstart(MAINFUNC *mainfunc) {
     stdin = fopen("+CONSOLE+", "r");
 
     /* Process parameters */
-    gcccrab->argv = malloc(MAXEPLISTARGS);
+	if (gcccrab->calltype == 5 || gcccrab->calltype == 1 || gcccrab->calltype == 11) {
+#if 1
+		/* Assume maximal command line, plus one slot for command name */
+		len = gcccrab->eplist->EndArgs - gcccrab->eplist->BeginArgs) + 1;
+#else
+		/* Count the words in the EPlist args */
+		...
+#endif
+	} else {
+		 len = MAXEPLISTARGS;
+	}
+	gcccrab->argv = malloc(len);
     gcccrab->argbuffer = malloc(ARGBUFFERLEN);
 
     /* The high order byte contains the

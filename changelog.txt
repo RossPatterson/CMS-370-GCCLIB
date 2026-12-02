@@ -1,5 +1,6 @@
 GCCLIB Change LOG
 =================
+I0060 - Long plists overlay memory, can cause DLMALLOC abort errors.
 I0059 - Error: stdio.h:573:1: warning: "/*" within comment.
       - Upgrade starting GCCBRX DASD to VM/CE 1.2 (instead of bREXX 1.0.0).
 
