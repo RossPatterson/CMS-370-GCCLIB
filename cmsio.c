@@ -41,7 +41,29 @@ static CMSDRIVERS __iodrivers[] =
         };
 
 /* FILE checker */
+#if 0
 #define badfile(f) ( (f)==NULL || (f)->device==NULL || (f)->validator1!='F' || (f)->validator2!='@' )
+#else
+static int badfile(FILE *f) {
+    if (f == NULL) {
+        printf("CMSIO: File pointer is NULL\n");
+        return 0;
+    }
+    if (f->device == NULL) {
+        printf("CMSIO: File pointer is %p, device pointer is NULL\n", f);
+        return 0;
+    }
+    if (f->validator1 != 'F') {
+        printf("CMSIO: File pointer is %p, validator1 is '%c', expected 'F'\n", f, f->validator1);
+        return 0;
+    }
+    if (f->validator2 != '@') {
+        printf("CMSIO: File pointer is %p, validator2 is '%c', expected '@'\n", f, f->validator2);
+        return 0;
+    }
+    return 1;
+}
+#endif
 
 /* Add file to file list */
 static void add_file(FILE *file) {
@@ -1735,7 +1757,7 @@ tmpnam(char *name)
 /* Returns a string containing a file name different from the name of any existing file, and thus */
 /* suitable to safely create a temporary file without risking to overwrite an existing file.      */
 /*                                                                                                */
-/* If str is a null pointer, the resulting string is stored in an internal static array that can  8/
+/* If str is a null pointer, the resulting string is stored in an internal static array that can  */
 /* be accessed by the return value. The content of this string is preserved at least until a      */
 /* subsequent call to this same function, which may overwrite it.                                 */
 /*                                                                                                */

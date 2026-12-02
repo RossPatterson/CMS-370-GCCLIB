@@ -102,8 +102,9 @@ herccontrol "/GCCGEN" -w "^Ready;"
 herccontrol "/ipl cms" -w "^VM Community Edition"
 # Don't run the SYSPROFB EXEC because the existing version of BREXX and
 # the new version of GCCLIB might be incompatible.
-# herccontrol "/" -w "^Ready;"
-herccontrol "/access (noprof" -w "^Ready;"
+herccontrol "/ACCESS (NOPROF" -w "^Ready;"
+herccontrol "/SET LDRTBLS 64" -w "^Ready;"
+herccontrol "/PROFILE" -w "^Ready;"
 
 # Make binary tape and vmarc
 herccontrol "/cp disc" -w "^VM/370 Online"
@@ -118,16 +119,19 @@ herccontrol "/begin"
 herccontrol "/access 194 e" -w "^Ready;"
 herccontrol "/copyfile gcclib * a = = e" -w "^Ready;"
 herccontrol "/copyfile gccres * a = = e" -w "^Ready;"
-#herccontrol "/tape dump gcclib * a (noprint" -w "^Ready;"
-#herccontrol "/tape dump gccres * a (noprint" -w "^Ready;"
 herccontrol "/tape dump * * e (noprint" -w "^Ready;"
 herccontrol "/detach 181" -w "^Ready;"
-#herccontrol "/vmarc pack gcc* * a (pun notrace" -w "^Ready;"
 herccontrol "/vmarc pack * * e (pun notrace" -w "^Ready;"
 
 # Close and remove extra record from VMARC file
 herccontrol "devinit 00d dummy" -w "^HHCPN098I"
 truncate -s-80 gcclibbin.vmarc
+
+# Run tests
+herccontrol "/GCCSRCH" -w "^Ready;"
+herccontrol "/MKTEST" -w "^Ready;"
+# Note: This next one accepts RC > 0.  We'll remove that when the tests are cleaned up.
+herccontrol "/RUNTEST" -w "^Ready"
 
 # LOGOFF
 herccontrol "/logoff" -w "^VM/370 Online"
